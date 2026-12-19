@@ -4,6 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Checklist Fármaco da Harmonia</title>
+  <meta name="description" content="Checklist dos 49 materiais para fabricar 1000 fornadas do Fármaco da Harmonia no Black Desert Online, com quantidades, preços e quanto ainda falta em prata.">
+  <meta name="theme-color" content="#0f3a2c" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#081410" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Checklist Fármaco da Harmonia">
+  <meta property="og:description" content="Checklist dos 49 materiais para fabricar 1000 fornadas do Fármaco da Harmonia no Black Desert Online, com quantidades, preços e quanto ainda falta em prata.">
+  <meta property="og:url" content="https://professoralissonlucas.github.io/harmonia/">
+  <link rel="canonical" href="https://professoralissonlucas.github.io/harmonia/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,28 +46,34 @@
         </div>
       </div>
 
-      <div class="progress-bar"><div class="progress-bar__fill" id="progresso-barra"></div></div>
-      <p class="progress-label" id="progresso-texto"></p>
+      <div class="progress-bar" id="progresso" role="progressbar" aria-label="Valor da receita já coberto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar__fill" id="progresso-barra"></div></div>
+      <p class="progress-label" id="progresso-texto" role="status"></p>
     </div>
   </header>
 
-  <div class="toolbar">
+  <search class="toolbar">
     <div class="container toolbar__content">
-      <input class="search" id="busca" type="search" placeholder="Buscar item…" aria-label="Buscar item">
-      <div class="filters" role="group" aria-label="Filtro">
+      <label class="visually-hidden" for="busca">Buscar item</label>
+      <input class="search" id="busca" type="search" placeholder="Buscar item…">
+      <div class="filters" role="group" aria-label="Filtrar itens">
         <button class="filters__button" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
         <button class="filters__button" type="button" data-filtro="faltando" aria-pressed="false">Faltando</button>
         <button class="filters__button" type="button" data-filtro="tenho" aria-pressed="false">Tenho</button>
       </div>
-      <button class="button" id="limpar" type="button">Desmarcar tudo</button>
+      <button class="button" id="limpar" type="button" aria-live="polite">Desmarcar tudo</button>
     </div>
-  </div>
+  </search>
 
   <main class="container">
     <div id="lista"></div>
-    <p class="empty-message" id="lista-vazia" hidden>Nenhum item com esse filtro.</p>
-    <p class="note">Quantidades da calculadora do bdolytics para ~1003,8 fornadas (arredondado para 1000). Os itens ainda sem ícone oficial mostram um desenho simplificado do tipo de material. Digite quantas unidades você já tem: quando chegar no necessário, o item é marcado sozinho. O progresso fica salvo neste navegador.</p>
+    <p class="empty-message" id="lista-vazia" role="status" hidden>Nenhum item com esse filtro.</p>
+    <noscript><p class="empty-message">Ative o JavaScript do navegador para ver a lista de materiais.</p></noscript>
   </main>
+
+  <footer class="container">
+    <p class="note">Quantidades da calculadora do bdolytics para ~1003,8 fornadas (arredondado para 1000). Os itens ainda sem ícone oficial mostram um desenho simplificado do tipo de material. Digite quantas unidades você já tem: quando chegar no necessário, o item é marcado sozinho. O progresso fica salvo neste navegador.</p>
+    <p class="note">Projeto de fã, sem vínculo com a Pearl Abyss. Dados de <a href="https://bdolytics.com/" target="_blank" rel="noopener noreferrer">bdolytics</a> e <a href="https://bdocodex.com/pt/" target="_blank" rel="noopener noreferrer">BDOCodex</a>.</p>
+  </footer>
 
   <template id="modelo-categoria">
     <section class="category">
@@ -73,7 +89,7 @@
     <li class="card">
       <div class="card__icon"></div>
       <div class="card__info">
-        <div class="card__name"></div>
+        <h3 class="card__name"></h3>
         <div class="card__meta">
           <span class="card__needed"></span>
           <span class="card__price"></span>

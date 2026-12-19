@@ -54,13 +54,13 @@
   min-height: var(--control-size);
   padding: 0 var(--space-3);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius-md);
 }
 
 .filters {
   display: flex;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius-md);
   overflow: hidden;
 }
@@ -73,6 +73,15 @@
   font-size: 14px;
 }
 
+/* O contêiner corta o contorno externo; aqui ele fica por dentro. */
+.filters__button:focus-visible {
+  outline-offset: -4px;
+}
+
+.filters__button[aria-pressed="true"]:focus-visible {
+  outline-color: currentColor;
+}
+
 .filters__button[aria-pressed="true"] {
   background: var(--color-accent);
   color: var(--color-on-accent);
@@ -83,7 +92,7 @@
   min-height: var(--control-size);
   padding: 0 14px;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius-md);
   font-size: 14px;
 }
@@ -203,7 +212,7 @@
   min-height: var(--control-size);
   padding: 0 var(--space-2);
   background: var(--color-bg);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius-sm);
   font-variant-numeric: tabular-nums;
   text-align: right;
@@ -216,7 +225,7 @@
   height: var(--control-size);
   padding: 0;
   background: var(--color-bg);
-  border: 2px solid var(--color-border);
+  border: 2px solid var(--color-control-border);
   border-radius: var(--radius-md);
 }
 
@@ -233,7 +242,6 @@
 }
 
 .card.is-done .card__name {
-  opacity: 0.75;
   text-decoration: line-through;
   text-decoration-color: var(--color-accent);
 }
@@ -244,6 +252,11 @@
 }
 
 .card.is-done .check-button svg {
+  opacity: 1;
+}
+
+::placeholder {
+  color: var(--color-text-muted);
   opacity: 1;
 }
 
@@ -266,6 +279,27 @@
 
   .card__controls {
     grid-column: 1 / -1;
-    justify-content: flex-end;
+  }
+
+  .quantity-input {
+    flex: 1;
+  }
+
+  .card__link {
+    padding-block: 10px;
+  }
+
+  .filters,
+  .button {
+    flex: 1 1 auto;
+  }
+
+  .button {
+    padding-inline: var(--space-2);
+  }
+
+  .filters__button {
+    flex: 1 1 auto;
+    padding-inline: var(--space-2);
   }
 }

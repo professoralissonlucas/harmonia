@@ -11,6 +11,7 @@ export function atualizarResumo({ prontos, total, custoTotal, custoFaltando, fra
     "progresso-texto",
     `${formatarNumero(porcentagem, 1)}% do valor já coberto · falta ${formatarNumero(custoFaltando)} de prata`,
   );
+  document.getElementById("progresso").setAttribute("aria-valuenow", porcentagem.toFixed(1));
   document.getElementById("progresso-barra").style.width = `${porcentagem.toFixed(1)}%`;
 }
 

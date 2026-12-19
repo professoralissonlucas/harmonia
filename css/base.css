@@ -6,6 +6,11 @@
   min-width: 0;
 }
 
+/* Evita que a barra fixa cubra o item focado pelo teclado. */
+html {
+  scroll-padding-block: 130px 20px;
+}
+
 body {
   margin: 0;
   background: var(--color-bg);
@@ -15,10 +20,19 @@ body {
 }
 
 h1,
-h2 {
+h2,
+h3 {
   margin: 0;
+}
+
+h1,
+h2 {
   font-family: var(--font-title);
   line-height: 1.05;
+}
+
+a {
+  color: var(--color-accent);
 }
 
 button,
