@@ -1,0 +1,45 @@
+/* Cores, fontes e espaçamentos. light-dark(claro, escuro) segue o tema do sistema. */
+:root {
+  color-scheme: light dark;
+
+  --color-bg: light-dark(#eef3ef, #0c1a16);
+  --color-surface: light-dark(#ffffff, #13261f);
+  --color-surface-done: light-dark(#e3f4ec, #173a2d);
+  --color-icon-bg: light-dark(#e7efe9, #0b1813);
+  --color-border: light-dark(#d3e0d8, #21392f);
+  --color-border-done: light-dark(#9fd8bf, #2c6650);
+
+  --color-text: light-dark(#10221b, #e8f1ec);
+  --color-text-muted: light-dark(#4d6a5d, #8fb0a1);
+  --color-accent: light-dark(#0f8a63, #47d6a3);
+  --color-on-accent: light-dark(#ffffff, #062016);
+  --color-gold: light-dark(#9a6b00, #e9c46a);
+  --color-danger: #d9583b;
+
+  /* O cabeçalho é escuro nos dois temas. */
+  --color-header-bg: light-dark(#0f3a2c, #081410);
+  --color-header-text: #eaf5ef;
+  --color-header-muted: #a9cbbb;
+  --color-header-surface: rgb(255 255 255 / 6%);
+  --color-header-border: rgb(255 255 255 / 10%);
+  --color-header-track: rgb(255 255 255 / 12%);
+  --color-header-ready: #6ff0be;
+  --color-header-missing: #ffb4a2;
+  --gradient-progress: linear-gradient(90deg, #2bb784, #6ff0be);
+
+  --font-body: Inter, system-ui, sans-serif;
+  --font-title: "Cormorant Garamond", Georgia, serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+
+  --control-size: 44px;
+  --content-width: 1100px;
+}

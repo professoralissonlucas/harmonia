@@ -7,96 +7,42 @@
 <meta name="claude:search" content="Checklist dos 49 materiais para fabricar 1000 Fármacos da Harmonia no Black Desert Online, com quantidades e custos tirados do bdolytics. Marque o que já tem ou informe a quantidade e o painel mostra o progresso e quanto ainda falta comprar em prata. Lista escura com ícones desenhados por tipo de material, agrupada em cogumelos, seivas, sangues, óleos e pós.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#eef3ef,#0c1a16);--card:light-dark(#ffffff,#13261f);--line:light-dark(#d3e0d8,#21392f);--ink:light-dark(#10221b,#e8f1ec);--mut:light-dark(#4d6a5d,#8fb0a1);--jade:light-dark(#0f8a63,#47d6a3);--gold:light-dark(#9a6b00,#e9c46a);--done:light-dark(#e3f4ec,#173a2d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.05;margin:0}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
 </head>
 <body>
 
-<style>
-header{background:light-dark(#0f3a2c,#081410);color:#eaf5ef;padding:28px 0 22px;border-bottom:1px solid var(--line)}
-header h1{font-size:clamp(32px,6vw,48px)}
-header p{margin:6px 0 0;color:#a9cbbb;font-size:15px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:20px}
-.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px}
-.stat b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
-.stat span{font-size:13px;color:#a9cbbb}
-.stat.miss b{color:#ffb4a2}.stat.ok b{color:#6ff0be}
-.bar{height:10px;border-radius:6px;background:rgba(255,255,255,.12);margin-top:16px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2bb784,#6ff0be);transition:width .3s}
-.barlbl{font-size:13px;color:#a9cbbb;margin-top:6px}
-</style>
-<header>
- <div class="wrap">
-  <h1>Fármaco da Harmonia — 1000 fornadas</h1>
-  <p>49 materiais, com quantidades e preços do bdolytics (NA). Marque o que você já tem.</p>
+<header class="page-header">
+ <div class="container">
+  <h1 class="page-header__title">Fármaco da Harmonia — 1000 fornadas</h1>
+  <p class="page-header__subtitle">49 materiais, com quantidades e preços do bdolytics (NA). Marque o que você já tem.</p>
   <div class="stats">
-   <div class="stat ok"><b id="sHave">0 / 49</b><span>itens prontos</span></div>
-   <div class="stat miss"><b id="sMiss">—</b><span>prata que ainda falta</span></div>
-   <div class="stat"><b id="sTotal">—</b><span>custo total da receita</span></div>
+   <div class="stat stat--ready"><b class="stat__value" id="sHave">0 / 49</b><span class="stat__label">itens prontos</span></div>
+   <div class="stat stat--missing"><b class="stat__value" id="sMiss">—</b><span class="stat__label">prata que ainda falta</span></div>
+   <div class="stat"><b class="stat__value" id="sTotal">—</b><span class="stat__label">custo total da receita</span></div>
   </div>
-  <div class="bar"><i id="bar"></i></div>
-  <div class="barlbl" id="barLbl"></div>
+  <div class="progress-bar"><i class="progress-bar__fill" id="bar"></i></div>
+  <div class="progress-label" id="barLbl"></div>
  </div>
 </header>
 
-<style>
-.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
-.tools .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{border:0;background:var(--card);padding:0 14px;min-height:44px;cursor:pointer;font-size:14px}
-.seg button[aria-pressed=true]{background:var(--jade);color:light-dark(#fff,#062016);font-weight:600}
-#q{flex:1 1 180px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px}
-.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:14px}
-.btn.warn{border-color:#d9583b;color:#d9583b}
-</style>
-<div class="tools">
- <div class="wrap">
-  <input id="q" type="search" placeholder="Buscar item…" aria-label="Buscar item">
-  <div class="seg" role="group" aria-label="Filtro">
-   <button data-f="all" aria-pressed="true">Todos</button>
-   <button data-f="miss" aria-pressed="false">Faltando</button>
-   <button data-f="have" aria-pressed="false">Tenho</button>
+<div class="toolbar">
+ <div class="container toolbar__content">
+  <input class="search" id="q" type="search" placeholder="Buscar item…" aria-label="Buscar item">
+  <div class="filters" role="group" aria-label="Filtro">
+   <button class="filters__button" data-f="all" aria-pressed="true">Todos</button>
+   <button class="filters__button" data-f="miss" aria-pressed="false">Faltando</button>
+   <button class="filters__button" data-f="have" aria-pressed="false">Tenho</button>
   </div>
-  <button class="btn" id="clear">Desmarcar tudo</button>
+  <button class="button" id="clear">Desmarcar tudo</button>
  </div>
 </div>
 
-<style>
-main{padding:18px 0 40px}
-section{margin-bottom:22px}
-section h2{font-size:26px;display:flex;align-items:baseline;gap:10px;margin:6px 0 10px}
-section h2 small{font:500 13px Inter,sans-serif;color:var(--mut)}
-.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;transition:background .2s}
-.row.done{background:var(--done);border-color:light-dark(#9fd8bf,#2c6650)}
-.row.done .nm{text-decoration:line-through;text-decoration-color:var(--jade);opacity:.75}
-.ic{width:48px;height:48px;border-radius:10px;background:light-dark(#e7efe9,#0b1813);border:1px solid var(--line);display:grid;place-items:center}
-.ic svg{width:38px;height:38px}
-.nm{font-weight:600;font-size:16px}
-.meta{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:2px}
-.meta .need{color:var(--gold);font-weight:600}
-.meta .left{color:#d9583b;font-weight:600}
-.ctl{display:flex;align-items:center;gap:8px}
-.own{width:96px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 8px;font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
-.chk{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;padding:0}
-.chk svg{width:24px;height:24px;opacity:0;transition:opacity .15s}
-.row.done .chk{background:var(--jade);border-color:var(--jade)}
-.row.done .chk svg{opacity:1}
-.empty{color:var(--mut);padding:30px 0;text-align:center}
-.note{font-size:13px;color:var(--mut);margin-top:24px;line-height:1.6}
-@media(max-width:560px){.row{grid-template-columns:44px minmax(0,1fr)}.ic{width:44px;height:44px}.ctl{grid-column:1/-1;justify-content:flex-end}}
-</style>
-<main class="wrap">
+<main class="container">
  <div id="list"></div>
- <p class="empty" id="empty" hidden>Nenhum item com esse filtro.</p>
+ <p class="empty-message" id="empty" hidden>Nenhum item com esse filtro.</p>
  <p class="note">Quantidades da calculadora do bdolytics para ~1003,8 fornadas (arredondado para 1000). Os ícones são desenhos simplificados por tipo de material, não os ícones oficiais do jogo. Digite quantas unidades você já tem: quando chegar no necessário, o item é marcado sozinho. O progresso fica salvo neste navegador.</p>
 </main>
 
@@ -173,14 +119,14 @@ function render(){
   if(!gi.length)continue;
   shown+=gi.length;
   const all=items.filter(it=>it.g===g),dn=all.filter(isDone).length;
-  html+=`<section><h2>${g} <small>${dn}/${all.length}</small></h2>`+gi.map(it=>{
+  html+=`<section class="category"><h2 class="category__title">${g} <small class="category__count">${dn}/${all.length}</small></h2>`+gi.map(it=>{
    const o=S(it.id).o,l=leftQ(it);
-   return `<div class="row${isDone(it)?" done":""}" data-id="${it.id}">
-    <div class="ic">${icon(it.k,COL[it.n])}</div>
-    <div><div class="nm">${esc(it.n)}</div>
-     <div class="meta"><span class="need">${fmt(it.q)} un.</span><span>${it.p?fmt(it.p)+" cada":"sem preço"}</span><span>total ${short(it.t)}</span>${!isDone(it)&&o>0?`<span class="left">faltam ${fmt(l)}</span>`:""}</div></div>
-    <div class="ctl"><input class="own" id="own-${it.id}" type="number" min="0" inputmode="numeric" placeholder="tenho" value="${o||""}" aria-label="Quantidade que tenho de ${esc(it.n)}">
-     <button class="chk" aria-pressed="${isDone(it)}" aria-label="Marcar ${esc(it.n)} como pronto"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+   return `<div class="card${isDone(it)?" is-done":""}" data-id="${it.id}">
+    <div class="card__icon">${icon(it.k,COL[it.n])}</div>
+    <div><div class="card__name">${esc(it.n)}</div>
+     <div class="card__meta"><span class="card__needed">${fmt(it.q)} un.</span><span>${it.p?fmt(it.p)+" cada":"sem preço"}</span><span>total ${short(it.t)}</span>${!isDone(it)&&o>0?`<span class="card__missing">faltam ${fmt(l)}</span>`:""}</div></div>
+    <div class="card__controls"><input class="quantity-input" id="own-${it.id}" type="number" min="0" inputmode="numeric" placeholder="tenho" value="${o||""}" aria-label="Quantidade que tenho de ${esc(it.n)}">
+     <button class="check-button" aria-pressed="${isDone(it)}" aria-label="Marcar ${esc(it.n)} como pronto"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
    </div>`}).join("")+`</section>`;
  }
  list.innerHTML=html;
@@ -200,26 +146,26 @@ function stats(){
 }
 
 list.addEventListener("click",e=>{
- const b=e.target.closest(".chk");if(!b)return;
- const id=b.closest(".row").dataset.id,it=items.find(x=>x.id===id),s=S(id);
+ const b=e.target.closest(".check-button");if(!b)return;
+ const id=b.closest(".card").dataset.id,it=items.find(x=>x.id===id),s=S(id);
  if(isDone(it)){s.c=false;if(s.o>=it.q)s.o=0}else s.c=true;
  save();render();
 });
 list.addEventListener("change",e=>{
- if(!e.target.classList.contains("own"))return;
- const id=e.target.closest(".row").dataset.id,s=S(id);
+ if(!e.target.classList.contains("quantity-input"))return;
+ const id=e.target.closest(".card").dataset.id,s=S(id);
  s.o=Math.max(0,parseInt(e.target.value)||0);
  const it=items.find(x=>x.id===id);if(s.o<it.q)s.c=false;
  save();render();
 });
-document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
- filter=b.dataset.f;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();
+document.querySelectorAll(".filters__button").forEach(b=>b.addEventListener("click",()=>{
+ filter=b.dataset.f;document.querySelectorAll(".filters__button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();
 }));
 document.getElementById("q").addEventListener("input",e=>{q=e.target.value;render()});
 const clr=document.getElementById("clear");let armed=0;
 clr.addEventListener("click",()=>{
- if(!armed){armed=setTimeout(()=>{armed=0;clr.textContent="Desmarcar tudo";clr.classList.remove("warn")},3000);clr.textContent="Clique de novo para confirmar";clr.classList.add("warn");return}
- clearTimeout(armed);armed=0;st={};save();clr.textContent="Desmarcar tudo";clr.classList.remove("warn");render();
+ if(!armed){armed=setTimeout(()=>{armed=0;clr.textContent="Desmarcar tudo";clr.classList.remove("is-confirming")},3000);clr.textContent="Clique de novo para confirmar";clr.classList.add("is-confirming");return}
+ clearTimeout(armed);armed=0;st={};save();clr.textContent="Desmarcar tudo";clr.classList.remove("is-confirming");render();
 });
 addEventListener("claude:export",e=>e.detail.setRows("#list",items.map(it=>({"Item":it.n,"Categoria":it.g,"Quantidade":fmt(it.q),"Preço":fmt(it.p),"Total":fmt(it.t),"Tenho":S(it.id).o?fmt(S(it.id).o):"","Pronto":isDone(it)?"sim":"não"}))));
 render();
