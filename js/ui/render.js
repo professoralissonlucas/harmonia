@@ -1,5 +1,5 @@
 import { formatarNumero, formatarPrataCurta } from "../utils/format.js";
-import { criarDesenho } from "./icons.js";
+import { criarIcone } from "./icons.js";
 
 /**
  * Lista de materiais agrupada por categoria.
@@ -41,7 +41,7 @@ export function criarLista({ categorias, materiais, progresso, estaVisivel, aoAl
     const rotulo = card.querySelector(".card__controls label");
 
     card.dataset.id = material.id;
-    card.querySelector(".card__icon").append(criarDesenho(material));
+    card.querySelector(".card__icon").append(criarIcone(material));
     card.querySelector(".card__name").textContent = material.nome;
     card.querySelector(".card__needed").textContent = `${formatarNumero(material.quantidade)} un.`;
     card.querySelector(".card__price").textContent = material.preco

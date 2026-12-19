@@ -66,7 +66,24 @@ const DESENHOS = {
     <circle cx="14" cy="14" r="3" fill="#fff" opacity=".55"/>`,
 };
 
-export function criarDesenho({ desenho, cor }) {
+/**
+ * Ícone oficial, quando houver arquivo; senão, o desenho de reserva.
+ * Se a imagem falhar ao carregar, ela é trocada pelo desenho.
+ */
+export function criarIcone(material) {
+  if (!material.icone) return criarDesenho(material);
+
+  const imagem = document.createElement("img");
+  imagem.width = 44;
+  imagem.height = 44;
+  imagem.loading = "lazy";
+  imagem.alt = `Ícone de ${material.nome}`;
+  imagem.onerror = () => imagem.replaceWith(criarDesenho(material));
+  imagem.src = material.icone;
+  return imagem;
+}
+
+function criarDesenho({ desenho, cor }) {
   const modelo = document.createElement("template");
   const formas = DESENHOS[desenho](cor ?? COR_PADRAO);
   modelo.innerHTML = `<svg viewBox="0 0 40 40" aria-hidden="true">${formas}</svg>`;
