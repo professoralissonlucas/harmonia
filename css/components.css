@@ -164,6 +164,24 @@
   font-variant-numeric: tabular-nums;
 }
 
+.card__source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
+  font-size: 13px;
+}
+
+.card__origin {
+  color: var(--color-text-muted);
+}
+
+.card__link {
+  padding-block: var(--space-1);
+  color: var(--color-accent);
+  text-underline-offset: 2px;
+}
+
 .card__needed {
   color: var(--color-gold);
   font-weight: 600;

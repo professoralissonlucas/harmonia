@@ -1,3 +1,4 @@
+import { urlDeColeta, urlDoItem } from "../utils/codex.js";
 import { formatarNumero, formatarPrataCurta } from "../utils/format.js";
 import { criarIcone } from "./icons.js";
 
@@ -49,6 +50,8 @@ export function criarLista({ categorias, materiais, progresso, estaVisivel, aoAl
       : "sem preço";
     card.querySelector(".card__total").textContent =
       `total ${formatarPrataCurta(material.quantidade * material.preco)}`;
+
+    preencherOrigem(card, material);
 
     campo.id = `quantidade-${material.id}`;
     rotulo.htmlFor = campo.id;
@@ -145,6 +148,26 @@ export function criarLista({ categorias, materiais, progresso, estaVisivel, aoAl
   });
 
   return { renderizar };
+}
+
+/** Origem e links só aparecem quando o dado existe em materials.js. */
+function preencherOrigem(card, material) {
+  const origem = card.querySelector(".card__origin");
+  origem.textContent = `Coletado de: ${material.origem}`;
+  origem.hidden = !material.origem;
+
+  preencherLink(card.querySelector(".card__link--item"), urlDoItem(material), material);
+  preencherLink(card.querySelector(".card__link--gather"), urlDeColeta(material), material);
+
+  const linha = card.querySelector(".card__source");
+  linha.hidden = [...linha.children].every((elemento) => elemento.hidden);
+}
+
+function preencherLink(link, url, material) {
+  link.hidden = !url;
+  if (!url) return;
+  link.href = url;
+  link.setAttribute("aria-label", `${link.textContent}: ${material.nome} (abre em nova aba)`);
 }
 
 function clonar(modelo) {
