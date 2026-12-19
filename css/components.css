@@ -107,6 +107,12 @@
   font: 500 13px var(--font-body);
 }
 
+.category__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 /* ---------- Card do material ---------- */
 .card {
   display: grid;
