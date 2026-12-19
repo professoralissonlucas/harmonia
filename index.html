@@ -46,56 +46,31 @@
  <p class="note">Quantidades da calculadora do bdolytics para ~1003,8 fornadas (arredondado para 1000). Os ícones são desenhos simplificados por tipo de material, não os ícones oficiais do jogo. Digite quantas unidades você já tem: quando chegar no necessário, o item é marcado sozinho. O progresso fica salvo neste navegador.</p>
 </main>
 
-<script>
-{
-const D=[["Água Purificada",9034,5250,47428192],["Azaleia Real Prata",3011,444,1337023],["Caroço de Árvore Vermelha",2008,7450,14956192],["Casca de Árvore Velha",2008,1940,3894633],["Catalisador Mágico",5050,1000000,5050000000],["Cogumelo Amanita",4015,2630,10559674],["Cogumelo Anão",6023,725,4366405],["Cogumelo Ancestral",2008,3510,7046474],["Cogumelo Blefista",5019,3260,16361472],["Cogumelo Céu",2008,725,1455468],["Cogumelo Corcunda",3011,3510,10569711],["Cogumelo Fantasma",2008,775,1555845],["Cogumelo Flecha",5019,775,3889614],["Cogumelo Imperador",1004,700,702640],["Cogumelo Nuvem",3011,650,1957354],["Cogumelo Tigre",7026,675,4742819],["Cogumelo Vidente",5019,635,3186974],["Flor de Escama de Fogo",5019,424,2127995],["Folha de Espírito",2008,17400,34931240],["Galho de Monge",5019,21000,105395983],["Grama Selvagem",2008,9700,19473163],["Laço de Árvore Sangrenta",2008,32500,65245132],["Óleo da Corrupção",2008,67000,134505349],["Óleo da Tempestade",2008,162000,325221890],["Óleo de Coragem",2008,133000,267003156],["Óleo de Regeneração",2008,112000,224844763],["Óleo de Tranquilidade",2008,104000,208784423],["Pó de Chama",7026,9150,64291550],["Pó de Escuridão",6023,12700,76487370],["Pó do Tempo",3011,12600,37942554],["Poção de HP (P)",3011,77,231871],["Reagente em pó Puro",30113,14000,421583931],["Reagente Líquido Limpo",26098,14000,365372740],["Sangue da Fera Lendária",1004,154000,154580775],["Sangue de Cervo",5019,46600,233878705],["Sangue de Dinossauro",11041,0,0],["Sangue de Homem Sábio",1004,135000,135509121],["Sangue de Palhaço",3011,30100,90640545],["Sangue de Raposa",5019,46600,233878705],["Sangue do Tirano",1004,149000,149561918],["Seiva de Bétula",14053,22600,317593228],["Seiva de Bordo",3011,22600,68055692],["Seiva de Cedro",12045,30600,368584808],["Seiva de Cedro Nevado",7026,46600,327430187],["Seiva de Freixo",14053,46600,654860373],["Seiva de Pinheiro",10038,32100,322210576],["Seiva de Tuia",6023,46600,280654446],["Trufa",3011,187000,563115680],["Vestígio da Natureza",28106,272000,7644721952]];
-
-/* cor por item (para variar os ícones) */
-const COL={"Cogumelo Amanita":"#d8342c","Cogumelo Anão":"#b07a4a","Cogumelo Ancestral":"#7c5a3a","Cogumelo Blefista":"#8a5cc9","Cogumelo Céu":"#5aa9e6","Cogumelo Corcunda":"#a68a5b","Cogumelo Fantasma":"#cfd8dc","Cogumelo Flecha":"#e0a43a","Cogumelo Imperador":"#e6c229","Cogumelo Nuvem":"#e8edf2","Cogumelo Tigre":"#e07b25","Cogumelo Vidente":"#3fb6a8","Trufa":"#4a3426",
-"Óleo da Corrupção":"#7b3fa0","Óleo da Tempestade":"#3a7bd5","Óleo de Coragem":"#e04a2f","Óleo de Regeneração":"#3fbf6a","Óleo de Tranquilidade":"#47c4d6",
-"Pó de Chama":"#ef6a2a","Pó de Escuridão":"#4b3a6b","Pó do Tempo":"#d9b44a","Reagente em pó Puro":"#f2f2f2",
-"Sangue da Fera Lendária":"#9e1b32","Sangue de Cervo":"#b8323c","Sangue de Dinossauro":"#7a1f2b","Sangue de Homem Sábio":"#5a2a8a","Sangue de Palhaço":"#d43d6e","Sangue de Raposa":"#d2542a","Sangue do Tirano":"#5c0f17",
-"Seiva de Bétula":"#e8c66a","Seiva de Bordo":"#c9772b","Seiva de Cedro":"#b5651d","Seiva de Cedro Nevado":"#bfe0ec","Seiva de Freixo":"#d9a441","Seiva de Pinheiro":"#a8782f","Seiva de Tuia":"#8fb04a",
-"Azaleia Real Prata":"#c9d3e6","Flor de Escama de Fogo":"#ef5a2a","Folha de Espírito":"#6fd3a0","Grama Selvagem":"#6aa84f","Caroço de Árvore Vermelha":"#9c3b2a","Casca de Árvore Velha":"#7a5a3c","Galho de Monge":"#8b6b45","Laço de Árvore Sangrenta":"#8e1f26"};
-
-function kind(n){
- if(n.startsWith("Cogumelo")||n==="Trufa")return["mush","Cogumelos"];
- if(n.startsWith("Seiva"))return["sap","Seivas"];
- if(n.startsWith("Sangue"))return["blood","Sangues"];
- if(n.startsWith("Óleo"))return["oil","Óleos"];
- if(n.startsWith("Pó")||n.startsWith("Reagente em pó"))return["powder","Pós"];
- if(/Azaleia|Flor/.test(n))return["flower","Plantas e madeira"];
- if(/Folha|Grama/.test(n))return["leaf","Plantas e madeira"];
- if(/Árvore|Galho/.test(n))return["wood","Plantas e madeira"];
- if(n==="Água Purificada")return["water","Básicos"];
- if(n==="Reagente Líquido Limpo")return["vial","Básicos"];
- if(n==="Poção de HP (P)")return["potion","Básicos"];
- if(n==="Catalisador Mágico")return["gem","Básicos"];
- return["orb","Básicos"];
-}
+<script type="module">
+import { CATEGORIAS, MATERIAIS } from "./js/data/materials.js";
 const OUT='stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"';
 function icon(k,c){
  c=c||"#888";
  const s={
- mush:`<path d="M6 21c0-8 6-13 14-13s14 5 14 13z" fill="${c}" ${OUT}/><circle cx="14" cy="16" r="2" fill="#fff" opacity=".75"/><circle cx="23" cy="13" r="1.6" fill="#fff" opacity=".75"/><circle cx="27" cy="18" r="1.4" fill="#fff" opacity=".75"/><path d="M15 21h10l-1.5 12a2 2 0 0 1-2 1.7h-3a2 2 0 0 1-2-1.7z" fill="#f1e6cf" ${OUT}/>`,
- sap:`<path d="M20 4C15 13 10 19 10 25a10 10 0 0 0 20 0c0-6-5-12-10-21z" fill="${c}" ${OUT}/><path d="M15 24a5 5 0 0 0 3 6" stroke="#fff" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>`,
- blood:`<rect x="14" y="3" width="12" height="5" rx="1.5" fill="#8b6b45" ${OUT}/><path d="M15 8h10v4c5 3 8 7 8 12a13 13 0 0 1-26 0c0-5 3-9 8-12z" fill="#e9eef0" ${OUT}/><path d="M8.5 24a11.5 11.5 0 0 0 23 0z" fill="${c}"/><circle cx="15" cy="27" r="1.8" fill="#fff" opacity=".5"/>`,
- oil:`<rect x="16" y="3" width="8" height="6" rx="1.5" fill="#8b6b45" ${OUT}/><path d="M16 9h8v5l7 13a6 6 0 0 1-5 9H14a6 6 0 0 1-5-9l7-13z" fill="#e9eef0" ${OUT}/><path d="M11.5 23h17l2.3 4.4A4.5 4.5 0 0 1 26.8 34H13.2a4.5 4.5 0 0 1-4-6.6z" fill="${c}"/>`,
- powder:`<ellipse cx="20" cy="32" rx="15" ry="4" fill="#6b4f33" ${OUT}/><path d="M7 31c2-9 7-16 13-16s11 7 13 16z" fill="${c}" ${OUT}/><circle cx="16" cy="23" r="1.3" fill="#fff" opacity=".7"/><circle cx="23" cy="20" r="1" fill="#fff" opacity=".7"/><circle cx="25" cy="26" r="1.2" fill="#fff" opacity=".6"/>`,
- flower:`<g ${OUT} fill="${c}"><circle cx="20" cy="11" r="6"/><circle cx="29" cy="18" r="6"/><circle cx="26" cy="28" r="6"/><circle cx="14" cy="28" r="6"/><circle cx="11" cy="18" r="6"/></g><circle cx="20" cy="20" r="4.5" fill="#f6d24a" ${OUT}/>`,
- leaf:`<path d="M7 33C7 16 18 6 34 6c0 16-10 27-27 27z" fill="${c}" ${OUT}/><path d="M8 32L28 12" stroke="#1a1a1a" stroke-width="1.6"/><path d="M15 25l-1-7M21 19l-1-6M18 22l7 0M24 16l6 0" stroke="#1a1a1a" stroke-width="1.2" opacity=".6"/>`,
- wood:`<rect x="5" y="13" width="26" height="14" rx="3" fill="${c}" ${OUT}/><ellipse cx="31" cy="20" rx="5" ry="7" fill="#d9b98a" ${OUT}/><ellipse cx="31" cy="20" rx="2.2" ry="3.2" fill="none" stroke="#8b6b45" stroke-width="1.2"/><path d="M9 17h12M11 23h14" stroke="#1a1a1a" stroke-width="1.2" opacity=".5"/>`,
- water:`<path d="M20 4C15 13 10 19 10 25a10 10 0 0 0 20 0c0-6-5-12-10-21z" fill="#6cc3f0" ${OUT}/><path d="M15 24a5 5 0 0 0 3 6" stroke="#fff" stroke-width="2" fill="none" opacity=".8" stroke-linecap="round"/>`,
- vial:`<rect x="16" y="3" width="8" height="5" rx="1.5" fill="#8b6b45" ${OUT}/><path d="M15 8h10v26a5 5 0 0 1-10 0z" fill="#e9eef0" ${OUT}/><path d="M16.2 18h7.6v16a3.8 3.8 0 0 1-7.6 0z" fill="#8fd3f4"/>`,
- potion:`<rect x="16" y="3" width="8" height="5" rx="1.5" fill="#8b6b45" ${OUT}/><path d="M16 8h8v5a11 11 0 1 1-8 0z" fill="#e9eef0" ${OUT}/><path d="M9.6 24a10.4 10.4 0 0 0 20.8 0z" fill="#e03a3a"/>`,
- gem:`<path d="M20 4l13 11-13 21L7 15z" fill="#a974f2" ${OUT}/><path d="M7 15h26M20 4l-5 11 5 21 5-21z" fill="none" stroke="#1a1a1a" stroke-width="1.2" opacity=".6"/><path d="M13 13l3-4" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`,
- orb:`<circle cx="20" cy="20" r="14" fill="#3fbf6a" ${OUT}/><path d="M20 10c-5 4-6 10-2 18M20 10c5 4 6 10 2 18" fill="none" stroke="#e8ffe9" stroke-width="1.6" opacity=".8"/><circle cx="14" cy="14" r="3" fill="#fff" opacity=".55"/>`
+ cogumelo:`<path d="M6 21c0-8 6-13 14-13s14 5 14 13z" fill="${c}" ${OUT}/><circle cx="14" cy="16" r="2" fill="#fff" opacity=".75"/><circle cx="23" cy="13" r="1.6" fill="#fff" opacity=".75"/><circle cx="27" cy="18" r="1.4" fill="#fff" opacity=".75"/><path d="M15 21h10l-1.5 12a2 2 0 0 1-2 1.7h-3a2 2 0 0 1-2-1.7z" fill="#f1e6cf" ${OUT}/>`,
+ seiva:`<path d="M20 4C15 13 10 19 10 25a10 10 0 0 0 20 0c0-6-5-12-10-21z" fill="${c}" ${OUT}/><path d="M15 24a5 5 0 0 0 3 6" stroke="#fff" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>`,
+ sangue:`<rect x="14" y="3" width="12" height="5" rx="1.5" fill="#8b6b45" ${OUT}/><path d="M15 8h10v4c5 3 8 7 8 12a13 13 0 0 1-26 0c0-5 3-9 8-12z" fill="#e9eef0" ${OUT}/><path d="M8.5 24a11.5 11.5 0 0 0 23 0z" fill="${c}"/><circle cx="15" cy="27" r="1.8" fill="#fff" opacity=".5"/>`,
+ oleo:`<rect x="16" y="3" width="8" height="6" rx="1.5" fill="#8b6b45" ${OUT}/><path d="M16 9h8v5l7 13a6 6 0 0 1-5 9H14a6 6 0 0 1-5-9l7-13z" fill="#e9eef0" ${OUT}/><path d="M11.5 23h17l2.3 4.4A4.5 4.5 0 0 1 26.8 34H13.2a4.5 4.5 0 0 1-4-6.6z" fill="${c}"/>`,
+ po:`<ellipse cx="20" cy="32" rx="15" ry="4" fill="#6b4f33" ${OUT}/><path d="M7 31c2-9 7-16 13-16s11 7 13 16z" fill="${c}" ${OUT}/><circle cx="16" cy="23" r="1.3" fill="#fff" opacity=".7"/><circle cx="23" cy="20" r="1" fill="#fff" opacity=".7"/><circle cx="25" cy="26" r="1.2" fill="#fff" opacity=".6"/>`,
+ flor:`<g ${OUT} fill="${c}"><circle cx="20" cy="11" r="6"/><circle cx="29" cy="18" r="6"/><circle cx="26" cy="28" r="6"/><circle cx="14" cy="28" r="6"/><circle cx="11" cy="18" r="6"/></g><circle cx="20" cy="20" r="4.5" fill="#f6d24a" ${OUT}/>`,
+ folha:`<path d="M7 33C7 16 18 6 34 6c0 16-10 27-27 27z" fill="${c}" ${OUT}/><path d="M8 32L28 12" stroke="#1a1a1a" stroke-width="1.6"/><path d="M15 25l-1-7M21 19l-1-6M18 22l7 0M24 16l6 0" stroke="#1a1a1a" stroke-width="1.2" opacity=".6"/>`,
+ madeira:`<rect x="5" y="13" width="26" height="14" rx="3" fill="${c}" ${OUT}/><ellipse cx="31" cy="20" rx="5" ry="7" fill="#d9b98a" ${OUT}/><ellipse cx="31" cy="20" rx="2.2" ry="3.2" fill="none" stroke="#8b6b45" stroke-width="1.2"/><path d="M9 17h12M11 23h14" stroke="#1a1a1a" stroke-width="1.2" opacity=".5"/>`,
+ agua:`<path d="M20 4C15 13 10 19 10 25a10 10 0 0 0 20 0c0-6-5-12-10-21z" fill="#6cc3f0" ${OUT}/><path d="M15 24a5 5 0 0 0 3 6" stroke="#fff" stroke-width="2" fill="none" opacity=".8" stroke-linecap="round"/>`,
+ frasco:`<rect x="16" y="3" width="8" height="5" rx="1.5" fill="#8b6b45" ${OUT}/><path d="M15 8h10v26a5 5 0 0 1-10 0z" fill="#e9eef0" ${OUT}/><path d="M16.2 18h7.6v16a3.8 3.8 0 0 1-7.6 0z" fill="#8fd3f4"/>`,
+ pocao:`<rect x="16" y="3" width="8" height="5" rx="1.5" fill="#8b6b45" ${OUT}/><path d="M16 8h8v5a11 11 0 1 1-8 0z" fill="#e9eef0" ${OUT}/><path d="M9.6 24a10.4 10.4 0 0 0 20.8 0z" fill="#e03a3a"/>`,
+ gema:`<path d="M20 4l13 11-13 21L7 15z" fill="#a974f2" ${OUT}/><path d="M7 15h26M20 4l-5 11 5 21 5-21z" fill="none" stroke="#1a1a1a" stroke-width="1.2" opacity=".6"/><path d="M13 13l3-4" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`,
+ orbe:`<circle cx="20" cy="20" r="14" fill="#3fbf6a" ${OUT}/><path d="M20 10c-5 4-6 10-2 18M20 10c5 4 6 10 2 18" fill="none" stroke="#e8ffe9" stroke-width="1.6" opacity=".8"/><circle cx="14" cy="14" r="3" fill="#fff" opacity=".55"/>`
  }[k];
  return `<svg viewBox="0 0 40 40" aria-hidden="true">${s}</svg>`;
 }
 
-const ORDER=["Básicos","Cogumelos","Plantas e madeira","Seivas","Sangues","Óleos","Pós"];
-const items=D.map(([n,q,p,t],i)=>{const[k,g]=kind(n);return{id:"i"+i,n,q,p,t,k,g}});
+const ORDER=CATEGORIAS.map(c=>c.nome);
+const items=MATERIAIS.map((m,i)=>({id:"i"+i,n:m.nome,q:m.quantidade,p:m.preco,t:m.quantidade*m.preco,k:m.desenho,c:m.cor,g:CATEGORIAS.find(c=>c.id===m.categoria).nome}));
 const fmt=x=>x.toLocaleString("pt-BR");
 const short=x=>x>=1e9?(x/1e9).toLocaleString("pt-BR",{maximumFractionDigits:2})+" bi":x>=1e6?(x/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi":fmt(x);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -122,7 +97,7 @@ function render(){
   html+=`<section class="category"><h2 class="category__title">${g} <small class="category__count">${dn}/${all.length}</small></h2>`+gi.map(it=>{
    const o=S(it.id).o,l=leftQ(it);
    return `<div class="card${isDone(it)?" is-done":""}" data-id="${it.id}">
-    <div class="card__icon">${icon(it.k,COL[it.n])}</div>
+    <div class="card__icon">${icon(it.k,it.c)}</div>
     <div><div class="card__name">${esc(it.n)}</div>
      <div class="card__meta"><span class="card__needed">${fmt(it.q)} un.</span><span>${it.p?fmt(it.p)+" cada":"sem preço"}</span><span>total ${short(it.t)}</span>${!isDone(it)&&o>0?`<span class="card__missing">faltam ${fmt(l)}</span>`:""}</div></div>
     <div class="card__controls"><input class="quantity-input" id="own-${it.id}" type="number" min="0" inputmode="numeric" placeholder="tenho" value="${o||""}" aria-label="Quantidade que tenho de ${esc(it.n)}">
@@ -169,7 +144,6 @@ clr.addEventListener("click",()=>{
 });
 addEventListener("claude:export",e=>e.detail.setRows("#list",items.map(it=>({"Item":it.n,"Categoria":it.g,"Quantidade":fmt(it.q),"Preço":fmt(it.p),"Total":fmt(it.t),"Tenho":S(it.id).o?fmt(S(it.id).o):"","Pronto":isDone(it)?"sim":"não"}))));
 render();
-}
 </script>
 </body>
 </html>
